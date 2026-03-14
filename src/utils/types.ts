@@ -44,6 +44,7 @@ export type ReservationConfirmationProps = {
   selectedStallIds: string[];
   reservationId: string;
   reservationDate: string;
+  qrCodeDataURL?: string;
 };
 
 export type CustomButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {

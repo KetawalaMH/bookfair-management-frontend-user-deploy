@@ -270,6 +270,8 @@ export const paymentApi = {
         },
       })
 
+      console.log('reservatioon res', res)
+
       return res;
     } catch (error) {
       throw error;
@@ -285,7 +287,7 @@ export const paymentApi = {
           Authorization: `Bearer ${token}`,
         },
       })
-
+      console.log('reservatioon res2', res)
       return res;
     } catch (error) {
       throw error;

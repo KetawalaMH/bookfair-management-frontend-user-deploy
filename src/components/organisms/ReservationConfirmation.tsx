@@ -18,7 +18,9 @@ export default function ReservationConfirmation({
   selectedStallIds,
   reservationId,
   reservationDate,
+  qrCodeDataURL,
 }: ReservationConfirmationProps) {
+  console.log("ReservationConfirmation received qrCodeDataURL:", qrCodeDataURL ? (qrCodeDataURL.substring(0, 50) + "...") : "null/undefined");
   // Build readable reserved stalls list: [ { hallLabel, stallLabel, size } ]
   const reserved = selectedStallIds
     .map((sid) => {
@@ -41,9 +43,14 @@ export default function ReservationConfirmation({
   }>;
 
   const qrPayload = `Reservation:${reservationId}`;
-  const qrUrl = `https://chart.googleapis.com/chart?cht=qr&chs=300x300&chl=${encodeURIComponent(
+  const fallbackQrUrl = `https://chart.googleapis.com/chart?cht=qr&chs=300x300&chl=${encodeURIComponent(
     qrPayload
   )}`;
+  const sanitizedDataUrl = qrCodeDataURL ? qrCodeDataURL.replace(/^['"]|['"]$/g, '').trim() : "";
+  const qrUrl = (sanitizedDataUrl && sanitizedDataUrl.length > 10) 
+    ? (sanitizedDataUrl.startsWith('data:') ? sanitizedDataUrl : `data:image/png;base64,${sanitizedDataUrl}`)
+    : fallbackQrUrl;
+  console.log("Final qrUrl for image (length):", qrUrl.length);
 
   async function handleDownload() {
     try {
@@ -170,7 +177,7 @@ export default function ReservationConfirmation({
         <div className="res-card res-card--qr">
           <h3>Entry Pass QR Code</h3>
           <div className="qr-container">
-            <img src={qrUrl} alt="Reservation QR" />
+            <img key={qrUrl} src={qrUrl} alt="Reservation QR" style={{ display: 'block' }} />
           </div>
           <div style={{ marginTop: 12 }}>
             <CustomButton

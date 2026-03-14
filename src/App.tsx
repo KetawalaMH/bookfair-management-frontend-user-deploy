@@ -20,6 +20,7 @@ import HelpPage from "./pages/HelpPage";
 import SettingsPage from "./pages/SettingsPage";
 
 
+
 function App() {
   return (
     <Router>
@@ -45,6 +46,7 @@ function App() {
             <Route path="bookings" element={<BookingsPage />} />
             <Route path="help" element={<HelpPage />} />
             <Route path="settings" element={<SettingsPage />} />
+            
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
